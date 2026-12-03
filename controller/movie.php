@@ -1,8 +1,5 @@
-
 <?php
-
 require_once __DIR__ . "/../model/database.php";
-
 class Movie
 {
     protected $db;
@@ -12,27 +9,31 @@ class Movie
         $this->db = new Database();
     }
 
+    // method untuk mengambil seluruh data movie dalam table movies
     function getAllMovies()
     {
         return $this->db->table('movies')->get();
     }
 
+    // method untuk mengambil data movie berdasarkan id dalam table movies
     function getMovieById($id)
     {
         return $this->db->table('movies')->where(['id' => $id])->get();
     }
 
+    // method untuk menambah data pada table movies
     function addMovie($data)
     {
         return $this->db->table('movies')->insert($data);
     }
 
+    // method untuk mengupdate data pada table movies berdasarkan id
     function updateMovie($id, $data)
     {
         return $this->db->table('movies')->where(['id' => $id])->update($data);
     }
 
-    function deleteMovie($id) {
-        return $this->db->table('movies')->where(['id' => $id])->delete();
-    }
+    // method untuk menghapus data pada table movies berdasarkan id
+    
 }
+?>

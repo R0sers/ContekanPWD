@@ -1,6 +1,5 @@
 
 <?php
-
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');
 define('DB_PASS', '');
@@ -20,22 +19,26 @@ class Database
         }
     }
 
+    // method membuat query menampilkan seluruh data dalam table
     function table($table)
     {
         $this->query = "SELECT * FROM $table";
-
         return $this;
     }
 
+    // method membuat query where
     public function where($arr = array())
     {
         $sql = ' WHERE ';
 
         if (count($arr) == 1) {
+
             foreach ($arr as $key => $value) {
                 $sql .= $key . ' = ' . $value;
             }
+
         } else {
+
             foreach ($arr as $key => $value) {
                 $sql .= $key . " = '" . $value . "' AND ";
             }
@@ -44,10 +47,10 @@ class Database
         }
 
         $this->query .= $sql;
-
         return $this;
     }
 
+    // method untuk eksekusi query
     function get()
     {
         $result = $this->mysqli->query($this->query);
@@ -55,10 +58,10 @@ class Database
         if (!$result) {
             die("Query gagal: " . $this->mysqli->error);
         }
-
         return $result->fetch_all(MYSQLI_ASSOC);
     }
 
+    // method membuat query insert data
     public function insert($arr = array())
     {
         $this->query = str_replace('SELECT * FROM', 'INSERT INTO', $this->query);
@@ -80,8 +83,9 @@ class Database
         }
     }
 
-    function update($arr = array()) {
-
+    // method membuat query update data berdasarkan id
+     function update($arr = array())
+    {
         $this->query = str_replace('SELECT * FROM', 'UPDATE', $this->query);
 
         $part = explode(' WHERE ', $this->query);
@@ -96,15 +100,11 @@ class Database
 
         $q = $this->mysqli->prepare($this->query) or die($this->mysqli->error);
 
-        $q->execute();
+        if ($q->execute()) {
+            return true;
+        }
     }
 
-    function delete() {
+    // method membuat query delete data berdasarkan id
 
-        $this->query = str_replace('SELECT *', 'DELETE', $this->query);
-
-        $q = $this->mysqli->prepare($this->query) or die($this->mysqli->error);
-
-        $q->execute();
-    }
 }
